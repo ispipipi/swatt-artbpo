@@ -167,6 +167,58 @@
   .card:hover .avatar{ transform: scale(1.05) rotate(-1deg); }
   .avatar img{ width: 100%; height: 100%; object-fit: cover; display: block; }
 
+  @keyframes animSniper{
+    0%{ transform: scale(1) rotate(0deg); }
+    22%{ transform: scale(1.14) rotate(-3deg); }
+    42%{ transform: scale(1.14) rotate(-3deg); }
+    58%{ transform: scale(1.2) rotate(-3deg); }
+    78%{ transform: scale(1.04) rotate(1deg); }
+    100%{ transform: scale(1) rotate(0deg); }
+  }
+  @keyframes animComunicaciones{
+    0%{ transform: rotate(0deg); }
+    15%{ transform: rotate(-9deg); }
+    32%{ transform: rotate(8deg); }
+    48%{ transform: rotate(-6deg); }
+    64%{ transform: rotate(4deg); }
+    80%{ transform: rotate(-2deg); }
+    100%{ transform: rotate(0deg); }
+  }
+  @keyframes animInfante{
+    0%{ transform: translateY(0) scale(1); }
+    28%{ transform: translateY(-7px) scale(1.06); }
+    50%{ transform: translateY(-7px) scale(1.06); }
+    74%{ transform: translateY(0) scale(0.96); }
+    100%{ transform: translateY(0) scale(1); }
+  }
+  @keyframes animBuzo{
+    0%{ transform: translateY(0) rotate(0deg); }
+    32%{ transform: translateY(11px) rotate(9deg); }
+    58%{ transform: translateY(11px) rotate(9deg); }
+    82%{ transform: translateY(-4px) rotate(-5deg); }
+    100%{ transform: translateY(0) rotate(0deg); }
+  }
+  @keyframes animParacaidista{
+    0%{ transform: translateY(0) rotate(0deg); }
+    26%{ transform: translateY(-11px) rotate(-6deg); }
+    56%{ transform: translateY(-11px) rotate(5deg); }
+    80%{ transform: translateY(3px) rotate(-2deg); }
+    100%{ transform: translateY(0) rotate(0deg); }
+  }
+  @keyframes animExplorador{
+    0%{ transform: rotate(0deg) scale(1); }
+    22%{ transform: rotate(-11deg) scale(1.04); }
+    48%{ transform: rotate(11deg) scale(1.04); }
+    74%{ transform: rotate(-5deg) scale(1.04); }
+    100%{ transform: rotate(0deg) scale(1); }
+  }
+  @keyframes animArtillero{
+    0%{ transform: translateX(0) scale(1); }
+    20%{ transform: translateX(-7px) scale(0.94); }
+    42%{ transform: translateX(5px) scale(1.09); }
+    66%{ transform: translateX(-2px) scale(1.02); }
+    100%{ transform: translateX(0) scale(1); }
+  }
   @keyframes avatarPop{
     0%{ transform: scale(1) rotate(0deg); }
     28%{ transform: scale(1.18) rotate(-8deg); }
@@ -175,6 +227,13 @@
     88%{ transform: scale(0.98) rotate(1deg); }
     100%{ transform: scale(1) rotate(0deg); }
   }
+  .avatar.anim-sniper{ animation: animSniper 0.65s cubic-bezier(.34,1.56,.64,1); }
+  .avatar.anim-comunicaciones{ animation: animComunicaciones 0.6s ease-out; }
+  .avatar.anim-infante{ animation: animInfante 0.55s cubic-bezier(.34,1.56,.64,1); }
+  .avatar.anim-buzo{ animation: animBuzo 0.7s cubic-bezier(.45,0,.55,1); }
+  .avatar.anim-paracaidista{ animation: animParacaidista 0.75s cubic-bezier(.45,0,.55,1); }
+  .avatar.anim-explorador{ animation: animExplorador 0.65s ease-in-out; }
+  .avatar.anim-artillero{ animation: animArtillero 0.5s cubic-bezier(.34,1.56,.64,1); }
   .avatar.pop{ animation: avatarPop 0.6s cubic-bezier(.34,1.56,.64,1); }
   .card{ cursor: pointer; }
   .callsign{ font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--primary); font-weight: 500; margin: 0 0 3px; }
@@ -361,13 +420,26 @@
     hint.textContent = "Pulsa una tarjeta para desplegar";
   }
 
+  const animByCallsign = {
+    "Sniper": "anim-sniper",
+    "Comunicaciones": "anim-comunicaciones",
+    "Infante": "anim-infante",
+    "Buzo Táctico": "anim-buzo",
+    "Paracaidista": "anim-paracaidista",
+    "Explorador": "anim-explorador",
+    "Artillero": "anim-artillero"
+  };
+  const allAnimClasses = ["pop", ...Object.values(animByCallsign)];
+
   specialistGrid.addEventListener('click', (e) => {
     const card = e.target.closest('.card');
     if (!card) return;
     const avatar = card.querySelector('.avatar');
-    avatar.classList.remove('pop');
+    const callsign = card.querySelector('.callsign').textContent.trim();
+    const animClass = animByCallsign[callsign] || 'pop';
+    avatar.classList.remove(...allAnimClasses);
     void avatar.offsetWidth;
-    avatar.classList.add('pop');
+    avatar.classList.add(animClass);
   });
 
   document.querySelectorAll('.cat-card').forEach(btn => {
