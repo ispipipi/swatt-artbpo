@@ -110,41 +110,75 @@
   .three-dot{ display:flex; gap:4px; position:absolute; top:20px; right:20px; opacity:0.75; z-index: 2; }
   .three-dot span{ width:4px; height:4px; border-radius:50%; }
 
-  /* ---------- Paso 1: categorías ---------- */
-  .categories{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  @media (max-width: 900px){ .categories{ grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 520px){ .categories{ grid-template-columns: 1fr; } }
-
-  .cat-card{
-    padding: 28px 24px;
-    text-align: left;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    min-height: 228px;
-    overflow: hidden;
-    opacity: 0;
-    transform: translateY(12px);
-    animation: cardIn 0.6s ease forwards;
-    transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
-  }
-  .cat-card:hover{ border-color: rgba(124,58,237,0.45); transform: translateY(-4px); box-shadow: 0 1px 2px rgba(34,31,54,0.04), 0 30px 52px -28px rgba(124,58,237,0.38); }
-  .cat-card:focus-visible{ outline: 2px solid var(--primary); outline-offset: 3px; }
-
   @keyframes cardIn{ to{ opacity: 1; transform: translateY(0); } }
 
-  .cat-icon{ width: 48px; height: 48px; display:flex; align-items:center; justify-content:center; border-radius: 13px; background: var(--primary-wash); border: 1px solid rgba(124,58,237,0.18); transition: transform 0.3s ease, background 0.3s ease; }
-  .cat-card:hover .cat-icon{ transform: scale(1.06) rotate(-2deg); background: rgba(124,58,237,0.14); }
-  .cat-icon .material-symbols-outlined{ font-size: 23px; color: var(--primary); }
+  /* ---------- Paso 1: tablero de misiones ---------- */
+  .secure-badge{ display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px; background: var(--primary-wash); border:1px solid rgba(124,58,237,0.2); font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--primary); opacity:0; animation: rise 0.6s ease forwards; }
+  .secure-badge .blip{ width:6px;height:6px;border-radius:50%; background: var(--secondary); animation: blinkDot 1.6s ease-in-out infinite; }
+  @keyframes blinkDot{ 0%,100%{ opacity:1; } 50%{ opacity:.2; } }
 
-  .cat-name{ font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 21.5px; color: var(--ink); margin: 0 0 6px; letter-spacing: -0.01em; }
-  .cat-count{ display:flex; align-items:center; gap:6px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.05em; color: var(--ink-faint); text-transform: uppercase; }
-  .cat-count .dot{ width:5px; height:5px; border-radius:50%; background: var(--secondary); }
+  .briefing{ margin: 14px 0 0; font-size: 15px; line-height: 1.6; color: var(--ink-muted); text-align:center; max-width: 560px; opacity:0; animation: rise 0.7s 0.15s ease forwards; }
+  .briefing b{ color: var(--primary); font-weight: 700; }
 
-  .cat-cta{ margin-top: auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--primary); display: flex; align-items: center; gap: 6px; }
-  .cat-cta .material-symbols-outlined{ font-size: 15px; transition: transform 0.2s ease; }
-  .cat-card:hover .cat-cta .material-symbols-outlined{ transform: translateX(4px); }
+  .missions{ display:flex; flex-direction: column; gap: 10px; }
+
+  .mission-row{
+    display:flex; align-items:center; gap: 30px;
+    padding: 22px 8px;
+    border-bottom: 1px solid rgba(34,31,54,0.07);
+    cursor: pointer;
+    background: none; border-left: none; border-right: none; border-top: none;
+    text-align: left; width: 100%;
+    opacity: 0; transform: translateY(10px);
+    animation: cardIn 0.6s ease forwards;
+  }
+  .mission-row:last-child{ border-bottom: none; }
+  .missions .mission-row:hover .diagram-icon{ transform: scale(1.05); }
+  .missions .mission-row:hover .mission-cta .material-symbols-outlined{ transform: translateX(4px); }
+  .mission-row:focus-visible{ outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 12px; }
+
+  .diagram-icon{
+    position: relative; flex-shrink: 0;
+    width: 128px; height: 128px; border-radius: 50%;
+    display:flex; align-items:center; justify-content:center;
+    background: linear-gradient(150deg, var(--primary), var(--tertiary));
+    box-shadow: 0 22px 44px -20px rgba(124,58,237,0.5);
+    transition: transform 0.3s ease;
+  }
+  .diagram-icon .material-symbols-outlined{ font-size: 48px; color:#fff; }
+  .diagram-icon::before{ content:''; position:absolute; inset:-12px; border-radius:50%; border:1px dashed rgba(124,58,237,0.32); animation: spinSlow 16s linear infinite; }
+  .diagram-icon::after{ content:''; position:absolute; inset:-24px; border-radius:50%; border:1px dashed rgba(14,143,168,0.2); animation: spinSlow 24s linear infinite reverse; }
+  @keyframes spinSlow{ to{ transform: rotate(360deg); } }
+
+  .diagram-connector{ flex: 0 0 36px; height: 2px; align-self:center;
+    background-image: repeating-linear-gradient(to right, var(--primary) 0 6px, transparent 6px 13px);
+    background-size: 26px 2px;
+    animation: dashMove 1s linear infinite;
+    opacity: 0.55;
+  }
+  @keyframes dashMove{ from{ background-position: 0 0; } to{ background-position: -26px 0; } }
+
+  .diagram-callouts{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 18px; flex: 1; min-width: 0; }
+  .callout{ border-left: 2px dashed rgba(124,58,237,0.28); padding-left: 10px; min-width: 0; }
+  .callout-label{ font-family:'JetBrains Mono',monospace; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 3px; }
+  .callout-value{ font-size: 13px; line-height: 1.4; color: var(--ink); margin: 0; font-weight: 500; }
+  .callout-value.name{ font-family:'Baloo 2', sans-serif; font-weight: 600; font-size: 17px; }
+  .callout-value.status{ color: var(--secondary); display:flex; align-items:center; gap:5px; }
+  .callout-value.status .dot{ width:5px;height:5px;border-radius:50%; background: var(--secondary); }
+
+  .mission-cta{ flex-shrink:0; display:flex; align-items:center; gap:7px; font-family:'JetBrains Mono',monospace; font-size:10.5px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color: var(--primary); }
+  .mission-cta .material-symbols-outlined{ font-size:16px; transition: transform 0.2s ease; }
+
+  @media (max-width: 860px){
+    .mission-row{ flex-wrap: wrap; gap: 16px; }
+    .diagram-connector{ display:none; }
+    .diagram-callouts{ grid-template-columns: repeat(2, 1fr); flex-basis: 100%; margin-left: 0; }
+    .mission-cta{ flex-basis: 100%; justify-content: flex-end; }
+  }
+  @media (max-width: 480px){
+    .diagram-icon{ width: 92px; height: 92px; }
+    .diagram-icon .material-symbols-outlined{ font-size: 36px; }
+  }
 
   /* ---------- Paso 2: escuadrón ---------- */
   .specialists{ display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
@@ -291,46 +325,58 @@
   <div class="stage">
 
     <div class="stage-panel active" id="step1">
-      <div class="categories" id="categoryGrid">
+      <div style="display:flex; flex-direction:column; align-items:center; text-align:center; margin-bottom:34px;">
+        <span class="secure-badge"><span class="blip"></span>Transmisión segura</span>
+        <p class="briefing">Selecciona una <b>misión</b> para ver el <b>escuadrón</b> disponible y <b>desplegar</b> al operativo indicado.</p>
+      </div>
+      <div class="missions" id="categoryGrid">
 
-        <button class="cat-card glass" data-cat="remuneraciones" style="animation-delay:0.05s">
-          <div class="three-dot"><span style="background:var(--primary)"></span><span style="background:var(--secondary)"></span><span style="background:var(--tertiary)"></span></div>
-          <div class="cat-icon"><span class="material-symbols-outlined">payments</span></div>
-          <div>
-            <p class="cat-name">Remuneraciones</p>
-            <span class="cat-count"><span class="dot"></span>3 operativos</span>
+        <button class="mission-row" data-cat="remuneraciones" style="animation-delay:0.05s">
+          <div class="diagram-icon"><span class="material-symbols-outlined">payments</span></div>
+          <div class="diagram-connector"></div>
+          <div class="diagram-callouts">
+            <div class="callout"><p class="callout-label">Misión</p><p class="callout-value name">Remuneraciones</p></div>
+            <div class="callout"><p class="callout-label">Objetivo</p><p class="callout-value">Procesar y cuadrar haberes sin errores</p></div>
+            <div class="callout"><p class="callout-label">Escuadrón</p><p class="callout-value">3 operativos</p></div>
+            <div class="callout"><p class="callout-label">Estado</p><p class="callout-value status"><span class="dot"></span>Disponible</p></div>
           </div>
-          <span class="cat-cta">Ver escuadrón <span class="material-symbols-outlined">arrow_forward</span></span>
+          <span class="mission-cta">Iniciar misión <span class="material-symbols-outlined">arrow_forward</span></span>
         </button>
 
-        <button class="cat-card glass" data-cat="auditoria" style="animation-delay:0.1s">
-          <div class="three-dot"><span style="background:var(--primary)"></span><span style="background:var(--secondary)"></span><span style="background:var(--tertiary)"></span></div>
-          <div class="cat-icon"><span class="material-symbols-outlined">verified</span></div>
-          <div>
-            <p class="cat-name">Auditoría y Control</p>
-            <span class="cat-count"><span class="dot"></span>2 operativos</span>
+        <button class="mission-row" data-cat="auditoria" style="animation-delay:0.1s">
+          <div class="diagram-icon"><span class="material-symbols-outlined">verified</span></div>
+          <div class="diagram-connector"></div>
+          <div class="diagram-callouts">
+            <div class="callout"><p class="callout-label">Misión</p><p class="callout-value name">Auditoría y Control</p></div>
+            <div class="callout"><p class="callout-label">Objetivo</p><p class="callout-value">Detectar diferencias antes que las encuentre otro</p></div>
+            <div class="callout"><p class="callout-label">Escuadrón</p><p class="callout-value">2 operativos</p></div>
+            <div class="callout"><p class="callout-label">Estado</p><p class="callout-value status"><span class="dot"></span>Disponible</p></div>
           </div>
-          <span class="cat-cta">Ver escuadrón <span class="material-symbols-outlined">arrow_forward</span></span>
+          <span class="mission-cta">Iniciar misión <span class="material-symbols-outlined">arrow_forward</span></span>
         </button>
 
-        <button class="cat-card glass" data-cat="personas" style="animation-delay:0.15s">
-          <div class="three-dot"><span style="background:var(--primary)"></span><span style="background:var(--secondary)"></span><span style="background:var(--tertiary)"></span></div>
-          <div class="cat-icon"><span class="material-symbols-outlined">groups</span></div>
-          <div>
-            <p class="cat-name">Personas</p>
-            <span class="cat-count"><span class="dot"></span>1 operativo</span>
+        <button class="mission-row" data-cat="personas" style="animation-delay:0.15s">
+          <div class="diagram-icon"><span class="material-symbols-outlined">groups</span></div>
+          <div class="diagram-connector"></div>
+          <div class="diagram-callouts">
+            <div class="callout"><p class="callout-label">Misión</p><p class="callout-value name">Personas</p></div>
+            <div class="callout"><p class="callout-label">Objetivo</p><p class="callout-value">Tener a toda la dotación cargada y al día</p></div>
+            <div class="callout"><p class="callout-label">Escuadrón</p><p class="callout-value">1 operativo</p></div>
+            <div class="callout"><p class="callout-label">Estado</p><p class="callout-value status"><span class="dot"></span>Disponible</p></div>
           </div>
-          <span class="cat-cta">Ver escuadrón <span class="material-symbols-outlined">arrow_forward</span></span>
+          <span class="mission-cta">Iniciar misión <span class="material-symbols-outlined">arrow_forward</span></span>
         </button>
 
-        <button class="cat-card glass" data-cat="implementacion" style="animation-delay:0.2s">
-          <div class="three-dot"><span style="background:var(--primary)"></span><span style="background:var(--secondary)"></span><span style="background:var(--tertiary)"></span></div>
-          <div class="cat-icon"><span class="material-symbols-outlined">rocket_launch</span></div>
-          <div>
-            <p class="cat-name">Implementación</p>
-            <span class="cat-count"><span class="dot"></span>1 operativo</span>
+        <button class="mission-row" data-cat="implementacion" style="animation-delay:0.2s">
+          <div class="diagram-icon"><span class="material-symbols-outlined">rocket_launch</span></div>
+          <div class="diagram-connector"></div>
+          <div class="diagram-callouts">
+            <div class="callout"><p class="callout-label">Misión</p><p class="callout-value name">Implementación</p></div>
+            <div class="callout"><p class="callout-label">Objetivo</p><p class="callout-value">Dejar a un cliente nuevo operativo el mismo día</p></div>
+            <div class="callout"><p class="callout-label">Escuadrón</p><p class="callout-value">1 operativo</p></div>
+            <div class="callout"><p class="callout-label">Estado</p><p class="callout-value status"><span class="dot"></span>Disponible</p></div>
           </div>
-          <span class="cat-cta">Ver escuadrón <span class="material-symbols-outlined">arrow_forward</span></span>
+          <span class="mission-cta">Iniciar misión <span class="material-symbols-outlined">arrow_forward</span></span>
         </button>
 
       </div>
@@ -442,7 +488,7 @@
     avatar.classList.add(animClass);
   });
 
-  document.querySelectorAll('.cat-card').forEach(btn => {
+  document.querySelectorAll('.mission-row').forEach(btn => {
     btn.addEventListener('click', () => renderCategory(btn.dataset.cat));
   });
 
